@@ -5,7 +5,13 @@ const routes = express.Router();
 const contactRoutes = require('../controllers/contactController');
 
 
-routes.get('/',contactRoutes.getAllContact
+routes.get('/',(req,res)=>{
+    res.send('Welcome to the Contact API');
+}
+);
+
+
+routes.get('/users',contactRoutes.getAllContact
 );
 
 
