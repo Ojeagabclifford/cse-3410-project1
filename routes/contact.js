@@ -1,14 +1,16 @@
 
-import {getContact , postContact} from '../controllers/contactController.js' 
-import express from 'express';
+
+const express = require('express');
 const routes = express.Router();
+const contactRoutes = require('../controllers/contactController');
 
 
-routes.get('/',getContact
+routes.get('/',contactRoutes.getAllContact
 );
 
-routes.post('/new',postContact
+
+routes.get('/:id',contactRoutes.getOneContact
 );
 
-export default routes;
+module.exports = routes;
  

@@ -1,16 +1,33 @@
 // const express = require('express');
-import express from 'express'
-// const { default: routes } = require('./routes/contact')
+const express = require('express');
+// const {intiDb} = 'express'
+const { intiDb, getDb } = require('./models/data/db');
+
 const app = express();
 // const contactRoutes = require('./routes/contact');
-import routes from './routes/contact.js';
+const routes = require('./routes/contact')
 const port = process.env.PORT || 3000;
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use('/contact', routes );
+app.use('/', routes );
+app.use('/:id', routes );
 
-app.listen(port, () => {
-  console.log(`Server is running on http://localhost:${port}`);
+intiDb(
+
+    (err)=>{
+        if(err){
+            console.log('Unable to connect to database');
+            
+        }
+        else{
+            console.log('Connected to database');
+            app.listen(port, () => {
+  console.log(`DbServer is connected and the server is  running on http://localhost:${port}`);
 });
+        }
+    }
+)
+
+
